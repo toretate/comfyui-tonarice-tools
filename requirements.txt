@@ -1,0 +1,6 @@
+# Install with:
+# F:\SD\ComfyUI_Portable\python_embeded\python.exe -m pip install --upgrade pip setuptools wheel
+# F:\SD\ComfyUI_Portable\python_embeded\python.exe -m pip install --no-build-isolation git+https://github.com/sawarae/anime-face-detector.git
+
+opencv-python
+numpy

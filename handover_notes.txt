@@ -1,0 +1,48 @@
+引き継ぎメモ
+============
+
+1. 現在の状態
+- `FacePartsVisualizerNode` は ComfyUI 互換の出力テンソルを返すよう修正済み。
+- `AnimeFaceDetectorNode` は `anime-face-detector` の本来の API を使うように修正済み。
+- `expr_normal_test_base.png` での検証では、ライブラリが実際に顔 bbox と 28 個の keypoints を返している。
+
+2. 直した内容
+- `face_parts_visualizer_node.py`
+  - 出力を `[1, H, W, C]` の torch.Tensor に修正
+  - float32 に変換し、`0.0〜1.0` のレンジにした
+  - 顔 bbox が存在しない場合の描画フォールバックを追加
+  - `landmarks` が空の場合でも表示可能にした
+
+- `anime_face_detector_node.py`
+  - `create_detector(device="cpu")` で `anime-face-detector` を初期化
+  - `LandmarkDetector` を `detector(image)` 形式で呼び出すように変更
+  - `anime-face-detector` の `keypoints` を受け取り、顔パーツの bbox を推定して返す
+  - 不足時のフォールバック bbox を返すようにした
+
+3. 確認済み内容
+- ノードの Python 構文チェックは成功
+- 実際に `anime-face-detector` が `bbox` と `keypoints` を返していることを確認
+- `expr_normal_test_base.png` 上で以下の出力を確認
+  - 顔 bbox: 有り
+  - 左目 bbox: 推定有り
+  - 右目 bbox: 推定有り
+  - 口 bbox: 推定有り
+  - landmarks: 28 点
+
+4. 未解決/要確認
+- `expr_all_body_base.png` では顔の landmark は取れるが、`face_bbox` が全身を覆う大きな領域になってしまっている
+- 他の画像でも同様に安定するか
+- 目・口パーツの bbox が常に適切に算出されているか
+- 実際の ComfyUI 実行時に描画表示が期待どおりか
+
+5. 次の手順
+- ComfyUI を再起動して node を再読み込み
+- `expr_all_body_base.png` を含む複数画像で `AnimeFaceDetectorNode` を試し、`bbox` / `landmarks` の出力を比較する
+- 必要に応じて `anime_face_detector_node.py` の `bbox` 正規化や `keypoints` 抽出ロジックを調整する
+- 実際のワークフローで `AnimeFaceDetectorNode` → `FacePartsVisualizerNode` を試す
+- 目・口の描画位置や色を必要に応じて調整
+- 問題が残る場合、該当画像とノード出力を直接確認する
+
+6. 追加メモ
+- `anime-face-detector` は `keypoints` を返すが、`left_eye`/`right_eye`/`mouth` は内部で推定している
+- 依存関係は `anime-face-detector` と `opencv-python`、`numpy` が必要
