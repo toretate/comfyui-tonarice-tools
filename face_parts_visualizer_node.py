@@ -54,11 +54,19 @@ class FacePartsVisualizerNode(ComfyNode):
             return [0, 0, 0, 0]
 
         if isinstance(bbox, dict):
-            x = bbox.get("x", bbox.get("left", 0))
-            y = bbox.get("y", bbox.get("top", 0))
-            w = bbox.get("w", bbox.get("width", 0))
-            h = bbox.get("h", bbox.get("height", 0))
-            return [float(x), float(y), float(w), float(h)]
+            if "x" in bbox or "left" in bbox:
+                x = bbox.get("x", bbox.get("left", 0))
+                y = bbox.get("y", bbox.get("top", 0))
+                w = bbox.get("w", bbox.get("width", 0))
+                h = bbox.get("h", bbox.get("height", 0))
+                return [float(x), float(y), float(w), float(h)]
+            for val in bbox.values():
+                if isinstance(val, (list, tuple)) and len(val) >= 4:
+                    return [float(val[0]), float(val[1]), float(val[2]), float(val[3])]
+                if isinstance(val, dict):
+                    res = self._normalize_bbox(val)
+                    if res != [0, 0, 0, 0]:
+                        return res
 
         if isinstance(bbox, np.ndarray):
             bbox = bbox.tolist()
