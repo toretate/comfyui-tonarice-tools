@@ -244,14 +244,17 @@ class AnimeFaceDetectorNode(ComfyNode):
             bbox = getattr(face, "bbox", None)
             landmarks = getattr(face, "keypoints", None)
 
-        bbox = self._normalize_bbox(bbox)
+        bbox_norm = self._normalize_bbox(bbox)
+        if len(bbox_norm) >= 4:
+            x1, y1, x2, y2 = bbox_norm[:4]
+            bbox_norm = [x1, y1, x2 - x1, y2 - y1]
         normalized_landmarks = self._normalize_landmarks(landmarks)
 
         return {
-            "bbox": bbox,
-            "left_eye": self._derive_part_bbox(bbox, normalized_landmarks, "left_eye"),
-            "right_eye": self._derive_part_bbox(bbox, normalized_landmarks, "right_eye"),
-            "mouth": self._derive_part_bbox(bbox, normalized_landmarks, "mouth"),
+            "bbox": bbox_norm,
+            "left_eye": self._derive_part_bbox(bbox_norm, normalized_landmarks, "left_eye"),
+            "right_eye": self._derive_part_bbox(bbox_norm, normalized_landmarks, "right_eye"),
+            "mouth": self._derive_part_bbox(bbox_norm, normalized_landmarks, "mouth"),
             "landmarks": normalized_landmarks,
         }
 
