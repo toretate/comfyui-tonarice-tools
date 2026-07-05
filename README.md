@@ -10,6 +10,9 @@
 - `FacePartsVisualizerNode`
   - 検出結果を画像上に描画
   - 出力は ComfyUI 互換の `torch.Tensor` 形式
+- `SaveFacePartsJsonNode`
+  - 検出された顔・両目・口のBBox、および28箇所のランドマーク座標、元画像の解像度をパースしてJSON形式で保存します。
+  - 外部アプリ（PixiJSなど）とのWebSocket連携のために、書き出したファイルのパス情報をUIイベントとして応答します。
 
 ## インストール
 
@@ -26,8 +29,13 @@ python_embeded\python.exe -m pip install opencv-python numpy
 1. ComfyUI を再起動する
 2. アニメ画像を読み込む
 3. `AnimeFaceDetectorNode` を追加し、画像を接続する
-4. `FacePartsVisualizerNode` を追加し、検出結果を接続する
-5. 出力画像で顔 bbox、左右目 bbox、口 bbox、ランドマークが描画されることを確認する
+4. `FacePartsVisualizerNode` を追加し、検出結果を接続して可視化画像を確認する
+5. `SaveFacePartsJsonNode` を接続し、画像および検出結果を接続してJSON出力を実行する
+6. `ComfyUI/output` ディレクトリに `face_parts_XXXXX.json` が生成されることを確認する
+
+### API連携による外部アプリ（PixiJS等）への引き渡し
+`workflows/face_detection_api.json` をAPIフォーマットとして読み込み、外部アプリからComfyUIへ画像を送信後、WebSocketの `executed` イベントを購読することで、書き出されたJSONの保存パスを動的に取得し、PixiJS等のフロントエンドで顔パーツのアニメーションやモーフィング制御点として利用可能です。
+
 
 ## 実装のポイント
 

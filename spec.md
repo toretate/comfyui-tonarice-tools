@@ -38,14 +38,38 @@
 - 空 bbox の場合は推定領域を描画するフォールバックを追加
 - 空 landmarks の場合、最低限の目・口位置を描画する
 
+# ノード： SaveFacePartsJsonNode
+
+- 入力:
+  - `image` (`IMAGE`)
+  - `face_bbox` (`DICT`)
+  - `left_eye_bbox` (`DICT`)
+  - `right_eye_bbox` (`DICT`)
+  - `mouth_bbox` (`DICT`)
+  - `landmarks` (`LIST`)
+  - `filename_prefix` (`STRING`)
+  - `output_dir` (`STRING`, オプション)
+- 出力: なし (ファイルを保存する終端ノード)
+
+## 実装概要
+
+- `image` から解像度（幅・高さ）を自動取得。
+- `face_bbox`, `left_eye_bbox`, `right_eye_bbox`, `mouth_bbox` の座標値を `{"x": float, "y": float, "w": float, "h": float}` 形式に標準化。
+- `landmarks`（28点）を `{"x": float, "y": float}` のリスト形式に標準化。
+- 同名ファイルが存在する場合は自動でインクリメントした連番（例: `face_parts_00001.json`）で保存。
+- 実行完了時にUIイベント情報として `{"ui": {"json_file": [file_path]}}` を返却（WebSocket経由での外部アプリ連携用）。
+
 # フォルダ構成
 
 - `__init__.py`
 - `anime_face_detector_node.py`
 - `face_parts_visualizer_node.py`
+- `save_face_parts_json_node.py`
 - `requirements.txt`
 - `README.md`
 - `spec.md`
+- `workflows/`
+  - `face_detection_api.json`
 
 # requirements.txt
 
@@ -54,3 +78,4 @@
 - numpy
 
 > ComfyUI 側には `torch` が既に入っている前提です。
+
