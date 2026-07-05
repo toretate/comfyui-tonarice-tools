@@ -77,10 +77,14 @@
 - opencv-python
 - numpy
 
+> [!NOTE]
+> `anime-face-detector` は、オリジナルの PyPI 版ではなく、`mmcv`/`mmdet` 等の Windows 環境におけるインストール難易度の高いライブラリ依存を排除し、ONNX Runtime で動作するよう軽量化されたフォーク版 [sawarae/anime-face-detector](https://github.com/sawarae/anime-face-detector) を使用します。
+
 ## 前提条件 (動作確認環境)
 
 - **Python**: 3.10 〜 3.12 (ComfyUI 組み込み Python)
 - **PyTorch (torch)**: 2.10.0 以上 (動作環境: `2.12.1+cu130`)
 - **torchvision**: 動作環境: `0.27.1+cu130`
 - **onnxruntime**: `1.23.2` 以上
+
 

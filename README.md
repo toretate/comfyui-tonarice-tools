@@ -34,6 +34,15 @@ python_embeded\python.exe -m pip install --no-build-isolation git+https://github
 python_embeded\python.exe -m pip install opencv-python numpy
 ```
 
+> [!IMPORTANT]
+> **カスタムリポジトリ（sawarae/anime-face-detector）を使用する理由**
+>
+> オリジナルの `anime-face-detector`（PyPI公式パッケージ等）は、依存ライブラリである `mmcv` や `mmdet` の導入難易度が Windows 環境において非常に高く、コンパイルエラーやセットアップ失敗が多発します。
+>
+> これに対し、当プラグインで指定している **[sawarae/anime-face-detector](https://github.com/sawarae/anime-face-detector)** は、`mmcv` 等への依存を排除し、**ONNX Runtime 推論ベースに軽量化・最適化されたフォーク（改造）版** です。
+> これにより、Windows や ComfyUI の組み込み Python（`python_embeded`）環境からでも、余計なビルドエラーを起こさず `pip` のみでスムーズに導入でき、安定した高速な推論が可能となっています。
+
+
 ## 使い方
 
 1. ComfyUI を再起動する
