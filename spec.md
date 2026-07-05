@@ -77,5 +77,10 @@
 - opencv-python
 - numpy
 
-> ComfyUI 側には `torch` が既に入っている前提です。
+## 前提条件 (動作確認環境)
+
+- **Python**: 3.10 〜 3.12 (ComfyUI 組み込み Python)
+- **PyTorch (torch)**: 2.10.0 以上 (動作環境: `2.12.1+cu130`)
+- **torchvision**: 動作環境: `0.27.1+cu130`
+- **onnxruntime**: `1.23.2` 以上
 

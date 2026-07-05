@@ -13,7 +13,7 @@ class FacePartsVisualizerNode(ComfyNode):
     RETURN_TYPES = ("IMAGE",)
     RETURN_NAMES = ("image",)
     FUNCTION = "visualize"
-    CATEGORY = "desktop-ai-mascot"
+    CATEGORY = "desktop-ai-mascot-tools/face"
 
     @classmethod
     def INPUT_TYPES(cls):
