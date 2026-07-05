@@ -22,7 +22,7 @@ class AnimeFaceDetectorNode(ComfyNode):
     RETURN_TYPES = ("DICT", "DICT", "DICT", "DICT", "LIST")
     RETURN_NAMES = ("face_bbox", "left_eye_bbox", "right_eye_bbox", "mouth_bbox", "landmarks")
     FUNCTION = "detect_faces"
-    CATEGORY = "anime/face"
+    CATEGORY = "desktop-ai-mascot"
 
     @classmethod
     def INPUT_TYPES(cls):

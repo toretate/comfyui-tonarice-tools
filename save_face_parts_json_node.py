@@ -21,7 +21,7 @@ class SaveFacePartsJsonNode(ComfyNode):
     RETURN_TYPES = ()
     FUNCTION = "save_json"
     OUTPUT_NODE = True
-    CATEGORY = "anime/face"
+    CATEGORY = "desktop-ai-mascot"
 
     @classmethod
     def INPUT_TYPES(cls):
