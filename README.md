@@ -1,6 +1,6 @@
-# ComfyUI Desktop Ai Mascot Tools
+# tonarice (ComfyUI Custom Nodes)
 
-このカスタムノードは、ComfyUI で `anime-face-detector` を利用してアニメ顔を検出し、顔領域・目・口・ランドマークを可視化します。
+このカスタムノードは、ComfyUI で `anime-face-detector` を利用してアニメ顔を検出し、顔領域・目・眉・口・顎・顔輪郭およびランドマークの抽出や切り抜き、可視化を行います。
 
 ## ノード概要
 

@@ -21,7 +21,7 @@ class SaveFacePartsJsonNode(ComfyNode):
     RETURN_TYPES = ()
     FUNCTION = "save_json"
     OUTPUT_NODE = True
-    CATEGORY = "desktop-ai-mascot-tools/face"
+    CATEGORY = "tonarice/face"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -31,7 +31,11 @@ class SaveFacePartsJsonNode(ComfyNode):
                 "face_bbox": ("DICT",),
                 "left_eye_bbox": ("DICT",),
                 "right_eye_bbox": ("DICT",),
+                "left_eyebrow_bbox": ("DICT",),
+                "right_eyebrow_bbox": ("DICT",),
                 "mouth_bbox": ("DICT",),
+                "chin_bbox": ("DICT",),
+                "face_outline_bbox": ("DICT",),
                 "landmarks": ("LIST",),
                 "filename_prefix": ("STRING", {"default": "face_parts"}),
             },
@@ -85,7 +89,7 @@ class SaveFacePartsJsonNode(ComfyNode):
                     normalized.append({"x": float(point[0]), "y": float(point[1])})
         return normalized
 
-    def save_json(self, image, face_bbox, left_eye_bbox, right_eye_bbox, mouth_bbox, landmarks, filename_prefix="face_parts", output_dir=""):
+    def save_json(self, image, face_bbox, left_eye_bbox, right_eye_bbox, left_eyebrow_bbox, right_eyebrow_bbox, mouth_bbox, chin_bbox, face_outline_bbox, landmarks, filename_prefix="face_parts", output_dir=""):
         # 画像解像度の取得 [B, H, W, C]
         if hasattr(image, "shape"):
             h, w = image.shape[1], image.shape[2]
@@ -106,7 +110,11 @@ class SaveFacePartsJsonNode(ComfyNode):
             "face_bbox": self._normalize_bbox(face_bbox),
             "left_eye_bbox": self._normalize_bbox(left_eye_bbox),
             "right_eye_bbox": self._normalize_bbox(right_eye_bbox),
+            "left_eyebrow_bbox": self._normalize_bbox(left_eyebrow_bbox),
+            "right_eyebrow_bbox": self._normalize_bbox(right_eyebrow_bbox),
             "mouth_bbox": self._normalize_bbox(mouth_bbox),
+            "chin_bbox": self._normalize_bbox(chin_bbox),
+            "face_outline_bbox": self._normalize_bbox(face_outline_bbox),
             "landmarks": self._normalize_landmarks(landmarks),
         }
 

@@ -13,7 +13,7 @@ class FacePartsVisualizerNode(ComfyNode):
     RETURN_TYPES = ("IMAGE",)
     RETURN_NAMES = ("image",)
     FUNCTION = "visualize"
-    CATEGORY = "desktop-ai-mascot-tools/face"
+    CATEGORY = "tonarice/face"
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -23,7 +23,11 @@ class FacePartsVisualizerNode(ComfyNode):
                 "face_bbox": ("DICT",),
                 "left_eye_bbox": ("DICT",),
                 "right_eye_bbox": ("DICT",),
+                "left_eyebrow_bbox": ("DICT",),
+                "right_eyebrow_bbox": ("DICT",),
                 "mouth_bbox": ("DICT",),
+                "chin_bbox": ("DICT",),
+                "face_outline_bbox": ("DICT",),
                 "landmarks": ("LIST",),
             }
         }
@@ -94,7 +98,7 @@ class FacePartsVisualizerNode(ComfyNode):
                     normalized.append([float(point[0]), float(point[1])])
         return normalized
 
-    def visualize(self, image, face_bbox, left_eye_bbox, right_eye_bbox, mouth_bbox, landmarks):
+    def visualize(self, image, face_bbox, left_eye_bbox, right_eye_bbox, left_eyebrow_bbox, right_eyebrow_bbox, mouth_bbox, chin_bbox, face_outline_bbox, landmarks):
         image_array = self._prepare_image(image)
         output = image_array.copy()
 
@@ -113,24 +117,44 @@ class FacePartsVisualizerNode(ComfyNode):
         else:
             x, y, fw, fh = self._normalize_bbox(face_bbox)
             if _is_empty_bbox(left_eye_bbox):
-                left_eye_bbox = [x + fw * 0.22, y + fh * 0.33, fw * 0.15, fh * 0.12]
+                left_eye_bbox = [x + fw * 0.22, y + fh * 0.39, fw * 0.15, fh * 0.08]
             if _is_empty_bbox(right_eye_bbox):
-                right_eye_bbox = [x + fw * 0.63, y + fh * 0.33, fw * 0.15, fh * 0.12]
+                right_eye_bbox = [x + fw * 0.63, y + fh * 0.39, fw * 0.15, fh * 0.08]
+            if _is_empty_bbox(left_eyebrow_bbox):
+                left_eyebrow_bbox = [x + fw * 0.22, y + fh * 0.33, fw * 0.15, fh * 0.04]
+            if _is_empty_bbox(right_eyebrow_bbox):
+                right_eyebrow_bbox = [x + fw * 0.63, y + fh * 0.33, fw * 0.15, fh * 0.04]
             if _is_empty_bbox(mouth_bbox):
                 mouth_bbox = [x + fw * 0.28, y + fh * 0.67, fw * 0.44, fh * 0.10]
+            if _is_empty_bbox(chin_bbox):
+                chin_bbox = [x + fw * 0.4, y + fh * 0.82, fw * 0.2, fh * 0.08]
+            if _is_empty_bbox(face_outline_bbox):
+                face_outline_bbox = [x + fw * 0.1, y + fh * 0.55, fw * 0.8, fh * 0.35]
 
         if _is_empty_bbox(left_eye_bbox):
-            left_eye_bbox = [w * 0.33, h * 0.35, w * 0.08, h * 0.08]
+            left_eye_bbox = [w * 0.33, h * 0.41, w * 0.08, h * 0.05]
         if _is_empty_bbox(right_eye_bbox):
-            right_eye_bbox = [w * 0.56, h * 0.35, w * 0.08, h * 0.08]
+            right_eye_bbox = [w * 0.56, h * 0.41, w * 0.08, h * 0.05]
+        if _is_empty_bbox(left_eyebrow_bbox):
+            left_eyebrow_bbox = [w * 0.33, h * 0.35, w * 0.08, h * 0.03]
+        if _is_empty_bbox(right_eyebrow_bbox):
+            right_eyebrow_bbox = [w * 0.56, h * 0.35, w * 0.08, h * 0.03]
         if _is_empty_bbox(mouth_bbox):
             mouth_bbox = [w * 0.38, h * 0.62, w * 0.22, h * 0.08]
+        if _is_empty_bbox(chin_bbox):
+            chin_bbox = [w * 0.45, h * 0.78, w * 0.1, h * 0.05]
+        if _is_empty_bbox(face_outline_bbox):
+            face_outline_bbox = [w * 0.25, h * 0.55, w * 0.5, h * 0.3]
 
         bboxes = [
             (face_bbox, (0, 255, 0), 2),
             (left_eye_bbox, (255, 0, 0), 2),
             (right_eye_bbox, (255, 0, 0), 2),
+            (left_eyebrow_bbox, (0, 255, 255), 2),
+            (right_eyebrow_bbox, (0, 255, 255), 2),
             (mouth_bbox, (0, 0, 255), 2),
+            (chin_bbox, (255, 0, 255), 2),
+            (face_outline_bbox, (0, 255, 128), 2),
         ]
 
         for bbox, color, thickness in bboxes:

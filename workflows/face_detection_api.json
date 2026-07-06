@@ -39,13 +39,29 @@
         "2",
         2
       ],
-      "mouth_bbox": [
+      "left_eyebrow_bbox": [
         "2",
         3
       ],
-      "landmarks": [
+      "right_eyebrow_bbox": [
         "2",
         4
+      ],
+      "mouth_bbox": [
+        "2",
+        5
+      ],
+      "chin_bbox": [
+        "2",
+        6
+      ],
+      "face_outline_bbox": [
+        "2",
+        7
+      ],
+      "landmarks": [
+        "2",
+        8
       ]
     },
     "class_type": "FacePartsVisualizerNode",
@@ -84,13 +100,29 @@
         "2",
         2
       ],
-      "mouth_bbox": [
+      "left_eyebrow_bbox": [
         "2",
         3
       ],
-      "landmarks": [
+      "right_eyebrow_bbox": [
         "2",
         4
+      ],
+      "mouth_bbox": [
+        "2",
+        5
+      ],
+      "chin_bbox": [
+        "2",
+        6
+      ],
+      "face_outline_bbox": [
+        "2",
+        7
+      ],
+      "landmarks": [
+        "2",
+        8
       ],
       "filename_prefix": "face_parts",
       "output_dir": ""
