@@ -14,33 +14,22 @@
   - 検出された顔・両目・口のBBox、および28箇所のランドマーク座標、元画像の解像度をパースしてJSON形式で保存します。
   - 外部アプリ（PixiJSなど）とのWebSocket連携のために、書き出したファイルのパス情報をUIイベントとして応答します。
 
-## 前提条件 (動作確認環境)
+## 前提条件
 
-このカスタムノードは、以下のパッケージ構成で動作確認が行われています。
-
-- **Python**: 3.10 〜 3.12 (ComfyUI 組み込み Python 環境)
-- **PyTorch (torch)**: 2.10.0 以上 (動作確認環境: `2.12.1+cu130`)
-- **torchvision**: 動作確認環境: `0.27.1+cu130`
-- **onnxruntime**: `1.23.2` 以上 (anime-face-detector の動作に必要)
-- **CUDA**: `12.1` 以上 (GPUを使用する場合の推奨)
+- **Python** 3.12 以上
+- **PyTorch** 2.2.0 以上と、対応する **torchvision** 0.17.0 以上
 
 ## インストール
 
-ComfyUI Portable 環境で次のコマンドを実行します。
+ComfyUI Portable のルートで次のコマンドを実行します。
 
 ```powershell
-python_embeded\python.exe -m pip install --upgrade pip setuptools wheel
-python_embeded\python.exe -m pip install --no-build-isolation git+https://github.com/sawarae/anime-face-detector.git
-python_embeded\python.exe -m pip install opencv-python numpy
+python_embeded\python.exe -m pip install -r ComfyUI\custom_nodes\comfyui-tonarice-tools\requirements.txt
 ```
 
-> [!IMPORTANT]
-> **カスタムリポジトリ（sawarae/anime-face-detector）を使用する理由**
->
-> オリジナルの `anime-face-detector`（PyPI公式パッケージ等）は、依存ライブラリである `mmcv` や `mmdet` の導入難易度が Windows 環境において非常に高く、コンパイルエラーやセットアップ失敗が多発します。
->
-> これに対し、当プラグインで指定している **[sawarae/anime-face-detector](https://github.com/sawarae/anime-face-detector)** は、`mmcv` 等への依存を排除し、**ONNX Runtime 推論ベースに軽量化・最適化されたフォーク（改造）版** です。
-> これにより、Windows や ComfyUI の組み込み Python（`python_embeded`）環境からでも、余計なビルドエラーを起こさず `pip` のみでスムーズに導入でき、安定した高速な推論が可能となっています。
+旧フォークを導入済みの場合は、先に `python_embeded\python.exe -m pip uninstall anime-face-detector` を実行してから、上記の手順で本家版を入れてください。
+
+本家版の v0.1.0 以降は PyTorch ベースで動作します。このノードは CPU 上で YOLOv3 による顔検出と HRNetV2 による28点のランドマーク推定を実行します。モデルの重みは初回実行時に Hugging Face Hub から取得します。 [hysts/anime-face-detector](https://github.com/hysts/anime-face-detector)
 
 
 ## 使い方
@@ -58,7 +47,7 @@ python_embeded\python.exe -m pip install opencv-python numpy
 
 ## 実装のポイント
 
-- `AnimeFaceDetectorNode` は `create_detector(device="cpu")` で検出器を初期化
+- `AnimeFaceDetectorNode` は `create_detector(face_detector_name="yolov3", device="cpu")` で検出器を初期化
 - `LandmarkDetector` を `detector(image)` 形式で呼び出す
 - モデル出力の `bbox` と `keypoints` を受け取り、`left_eye`, `right_eye`, `mouth` を推定
 - 検出失敗時も空 bbox/空 landmarks を返してノードが落ちないようにしている
@@ -75,8 +64,8 @@ python_embeded\python.exe -m pip install opencv-python numpy
 
 ## requirements.txt
 
-- anime-face-detector
-- opencv-python
+- anime-face-detector>=0.1.0
+- opencv-python-headless
 - numpy
 
 > ComfyUI 側には `torch` が既に入っている前提です。
