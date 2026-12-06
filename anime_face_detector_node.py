@@ -1,7 +1,10 @@
+import logging
 import os
 
 import cv2
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 try:
     from comfy.model_base import Node as ComfyNode
@@ -43,11 +46,13 @@ class AnimeFaceDetectorNode(ComfyNode):
         if self._detector is None:
             if create_detector is not None:
                 try:
-                    self._detector = create_detector(device="cpu")
+                    self._detector = create_detector(face_detector_name="yolov3", device="cpu")
                     self._detector_mode = "anime"
                     return self._detector
-                except Exception:
-                    self._detector = None
+                except Exception as exc:
+                    logger.warning("Could not initialize hysts/anime-face-detector. Using OpenCV instead: %s", exc)
+            else:
+                logger.warning("Could not import anime-face-detector. Using OpenCV instead: %s", _IMPORT_ERROR)
 
             self._detector_mode = "opencv"
             self._load_opencv_cascades()
@@ -306,10 +311,7 @@ class AnimeFaceDetectorNode(ComfyNode):
         if image.ndim == 3 and image.shape[-1] == 3:
             image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
 
-        try:
-            results = self._detector(image)
-        except TypeError:
-            results = self._detector(image, boxes=None)
+        results = self._detector(image)
 
         if not results:
             return {

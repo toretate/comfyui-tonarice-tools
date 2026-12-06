@@ -30,7 +30,7 @@
 
 ## 実装概要
 
-- `anime_face_detector.create_detector(device="cpu")` で検出器を初期化
+- `anime_face_detector.create_detector(face_detector_name="yolov3", device="cpu")` で検出器を初期化
 - `LandmarkDetector` を `detector(image)` 形式で呼び出す
 - ライブラリの `bbox` と `keypoints` を受け取り、顔パーツ領域を出力
 - インデックスの仕様に基づいて `left_eye` / `right_eye` / `left_eyebrow` / `right_eyebrow` / `mouth` / `chin` のバウンディングボックスを直接スライスして高精度に算出
@@ -119,18 +119,16 @@
 
 # requirements.txt
 
-- anime-face-detector
-- opencv-python
+- anime-face-detector>=0.1.0
+- opencv-python-headless
 - numpy
 
 > [!NOTE]
-> `anime-face-detector` は、オリジナルの PyPI 版ではなく、`mmcv`/`mmdet` 等の Windows 環境におけるインストール難易度の高いライブラリ依存を排除し、ONNX Runtime で動作するよう軽量化されたフォーク版 [sawarae/anime-face-detector](https://github.com/sawarae/anime-face-detector) を使用します。
+> 検出器には、PyTorch ベースの本家版 [hysts/anime-face-detector](https://github.com/hysts/anime-face-detector) を使用します。YOLOv3 で顔を検出し、HRNetV2 で28点のランドマークを推定します。モデルの重みは初回実行時に Hugging Face Hub から取得します。
 
-## 前提条件 (動作確認環境)
+## 前提条件
 
-- **Python**: 3.10 〜 3.12 (ComfyUI 組み込み Python)
-- **PyTorch (torch)**: 2.10.0 以上 (動作環境: `2.12.1+cu130`)
-- **torchvision**: 動作環境: `0.27.1+cu130`
-- **onnxruntime**: `1.23.2` 以上
+- **Python** 3.12 以上
+- **PyTorch** 2.2.0 以上と、対応する **torchvision** 0.17.0 以上
 
 

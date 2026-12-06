@@ -1,6 +1,3 @@
-# Install with:
-# python_embeded\python.exe -m pip install --upgrade pip setuptools wheel
-# python_embeded\python.exe -m pip install --no-build-isolation git+https://github.com/sawarae/anime-face-detector.git
-
-opencv-python
+anime-face-detector>=0.1.0
+opencv-python-headless
 numpy
